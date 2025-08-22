@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cyber Smart Building Design System - Neon & Glassmorphism Theme
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark cyber theme base */
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    /* Neon accent colors */
+    --neon-cyan: 188 100% 50%;
+    --neon-cyan-muted: 188 100% 40%;
+    --neon-blue: 200 100% 60%;
+    --neon-purple: 270 100% 60%;
+    --neon-pink: 300 100% 60%;
+    --neon-orange: 30 100% 60%;
+    
+    /* Glassmorphism surfaces */
+    --glass-dark: 225 84% 5%;
+    --glass-medium: 225 71% 8%;
+    --glass-light: 225 71% 12%;
+    --glass-border: 225 71% 20%;
+    
+    /* Card system with neon glow */
+    --card: 225 84% 5%;
+    --card-foreground: 210 40% 98%;
+    --card-glow: 188 100% 50%;
+
+    --popover: 225 84% 5%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Neon primary system */
+    --primary: 188 100% 50%;
+    --primary-foreground: 225 84% 5%;
+    --primary-glow: 188 100% 40%;
+
+    /* Glass secondary */
+    --secondary: 225 71% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 225 71% 8%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 188 100% 50%;
+    --accent-foreground: 225 84% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 225 71% 20%;
+    --input: 225 71% 12%;
+    --ring: 188 100% 50%;
+
+    --radius: 1rem;
+
+    /* Cyber gradients */
+    --gradient-neon: linear-gradient(135deg, hsl(var(--neon-cyan)) 0%, hsl(var(--neon-blue)) 100%);
+    --gradient-cyber: linear-gradient(135deg, hsl(var(--neon-cyan)/0.1) 0%, hsl(var(--neon-purple)/0.1) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(var(--glass-light)/0.6) 0%, hsl(var(--glass-medium)/0.8) 100%);
+    
+    /* Neon glows and shadows */
+    --glow-cyan: 0 0 20px hsl(var(--neon-cyan)/0.3);
+    --glow-blue: 0 0 20px hsl(var(--neon-blue)/0.3);
+    --glow-subtle: 0 0 10px hsl(var(--neon-cyan)/0.1);
+    
+    /* Glass card shadow with neon */
+    --shadow-cyber: 0 0 0 1px hsl(var(--glass-border)/0.3), 
+                    0 10px 30px -10px hsl(222 84% 4.9%/0.6),
+                    0 0 20px hsl(var(--neon-cyan)/0.15);
+
+    /* Sidebar cyber theme */
+    --sidebar-background: 225 84% 5%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 188 100% 50%;
+    --sidebar-primary-foreground: 225 84% 5%;
+    --sidebar-accent: 225 71% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 225 71% 20%;
+    --sidebar-ring: 188 100% 50%;
+  }
+
+  /* Light mode overrides (optional, keeping cyber dark as default) */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+  }
+}
+
+/* Cyber component utilities */
+@layer components {
+  .cyber-card {
+    @apply rounded-2xl backdrop-blur border;
+    background: var(--gradient-glass);
+    border-color: hsl(var(--glass-border));
+    box-shadow: var(--shadow-cyber);
+  }
+
+  .cyber-card::before {
+    @apply absolute inset-0 rounded-2xl -z-10 blur-2xl;
+    content: '';
+    background: var(--gradient-cyber);
+  }
+
+  .neon-glow {
+    position: relative;
+  }
+
+  .neon-glow::before {
+    @apply absolute inset-0 rounded-2xl -z-10 blur-2xl;
+    content: '';
+    background: var(--gradient-cyber);
+  }
+
+  .cyber-button {
+    @apply relative backdrop-blur border rounded-xl font-medium transition-all duration-300;
+    background: var(--gradient-glass);
+    border-color: hsl(var(--glass-border));
+    box-shadow: var(--glow-subtle);
+  }
+
+  .cyber-button:hover {
+    box-shadow: var(--glow-cyan);
+    border-color: hsl(var(--neon-cyan));
+  }
+
+  .cyber-nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2 transition-all duration-300;
+  }
+
+  .cyber-nav-item:hover {
+    background: hsl(var(--glass-light)/0.6);
+    box-shadow: var(--glow-subtle);
+  }
+
+  .cyber-nav-item.active {
+    background: hsl(var(--neon-cyan)/0.1);
+    border: 1px solid hsl(var(--neon-cyan)/0.3);
+    box-shadow: var(--glow-cyan);
+  }
+
+  .building-blueprint {
+    @apply transition-all duration-500 cursor-pointer;
+    filter: drop-shadow(0 0 10px hsl(var(--neon-cyan)/0.3));
+  }
+
+  .building-blueprint:hover {
+    filter: drop-shadow(0 0 20px hsl(var(--neon-cyan)/0.6));
+    transform: scale(1.02);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
